@@ -44,6 +44,9 @@
    * There is a mainline driver for MAX8903.
    * The mainline MAX8903 driver is designed for separate USB and DC cables. The Galaxy Tab 10.1 uses one cable for USB and DC.
 
+#### Quirks:
+ * The downstream charger driver doesn't use full charge GPIO as an interrupt. It set a periodic timer which checks the battery level.
+ * The full charge GPIO may be bugged as it's been observed to trigger at ~90% charge. (Maybe this is intended in order to slow charge when the battery is near full ???)
 #### USB Connector
  * The USB connector mode is set through two GPIOs: `usb_sel1` and `usb_sel2`
  * The downstream kernel defines three USB paths.
