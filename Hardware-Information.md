@@ -72,6 +72,7 @@ typedef enum
 
 ### Wifi
 #### Quirks:
+ * OOB (Out of Band) interrupt does not work
  * Must use sdio_reset_comm() to power on the wifi chip.
  * See commits:
    * mmc: Add new API call 'sdio_reset_comm' for resetting communication with an SDIO device 
