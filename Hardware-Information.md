@@ -35,6 +35,27 @@
  * Audio microphone input does not work.
    * It relies on board specific details which have yet to be deconstructed.
 
+
+### Battery & Charger
+
+ * The battery is MAX17042
+ * The charger is possibly the MAX8903
+   * A teardown of the Galaxy Tab 8.9 shows a MAX8903 chip. The Galaxy Tab 8.9 uses the same downstream battery and charger driver as Galaxy Tab 10.1. Therefore it may be reasonable to assume the Galaxy Tab 10.1 also has a MAX8903
+   * There is a mainline driver for MAX8903.
+   * The mainline MAX8903 driver is designed for separate USB and DC cables. The Galaxy Tab 10.1 uses one cable for USB and DC.
+
+#### USB Connector
+ * The USB connector mode is set through two GPIOs: `usb_sel1` and `usb_sel2`
+ * The downstream kernel defines three USB paths.
+```
+typedef enum
+{
+	USB_SEL_AP_USB = 0,
+	USB_SEL_CP_USB,
+	USB_SEL_ADC
+}
+```
+
 ### Display Panel
  * The display panel itself is LTN101AL03-801.
  * The display panel is driven by a CMC623 chip.
