@@ -70,6 +70,25 @@ typedef enum
    * To avoid this, must not change pll clock or assert resets.
  * Non-standard Tegra DC pin output polarity.
 
+### eMMC
+ * Known eMMC chips `MAG4FA` and `SEM16G`.
+ * Vulnerable to eMMC brick bug. (MMC_QUIRK_SEC_ERASE_TRIM_BROKEN)
+
+#### Quirks:
+
+ * Non-standard partition layout.
+   * workaround:  
+https://github.com/Decatf/android_kernel_samsung_p4/blob/aosp-mm-stable/drivers/mmc/core/mmc.c#L292-L295
+   * references:  
+https://www.spinics.net/lists/linux-mmc/msg06459.html  
+http://linux-mmc.vger.kernel.narkive.com/Ln4mYQx8/patch-mmc-subtract-boot-sectors-from-disk-size-for-emmc-4-3-devices  
+> I'm not convinced that any eMMC chip has this problem, it may have
+just been confusion on the part of nVidia caused by their bootloader's
+"logical block" addressing system, where the boot sectors are
+addressed as 0, and the regular area starts at sizeof(boot sector).
+The off-by-two error may have been caused by the affected eMMC having
+two boot sectors.
+
 ### Wifi
 #### Quirks:
  * OOB (Out of Band) interrupt does not work
